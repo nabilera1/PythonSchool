@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>파이썬 실습 · Python School</title>
+<link rel="stylesheet" href="school.css">
+</head>
+<body>
+<nav><a href="index.html">&gt;_ Python School</a>
+<a href="introduction01.html">교과 안내</a>
+<a href="curriculum.html">수업 계획</a>
+<a href="practice.html">실습</a>
+<a href="quiz01.html">퀴즈</a></nav>
+<main>
+<header><b>PYTHON 3　/　실습 노트</b><h1>예측하고 실행해 보기</h1>파이썬 3 편집기에 예제를 하나씩 복사하세요. 출력을 먼저 적고 실행한 뒤, 값을 바꿔 다시 실험하세요.</header>
+<p><a href="chapter003/0002.html">← 2장 변수 복습</a></p>
+<article id="wait"><h2>3장　급식 대기 시간</h2>//는 몫, %는 나머지를 구합니다. if 아래에는 조건이 참일 때 실행할 문장을 들여씁니다.
+<pre><code>people = 12
+seconds = people * 15
+print(seconds // 60, &quot;분&quot;, seconds % 60, &quot;초&quot;)
+if seconds &gt;= 180:
+    print(&quot;3분 이상&quot;)
+else:
+    print(&quot;3분 미만&quot;)</code></pre>
+<details><summary>실행 결과 확인</summary><pre>3 분 0 초
+3분 이상</pre></details>
+<p><b>도전</b>　11명과 13명으로 바꾸세요.</p><details><summary>풀이 보기</summary>165초는 2분 45초, 195초는 3분 15초입니다. 정확히 180초도 >= 조건을 만족합니다.</details></article>
+<article id="loop"><h2>4장　청소 당번 정하기</h2>range(시작, 끝, 간격)는 끝 번호를 포함하지 않습니다. for는 번호를 하나씩 꺼냅니다.
+<pre><code>for number in range(1, 10, 2):
+    print(number)</code></pre>
+<details><summary>실행 결과 확인</summary><pre>1
+3
+5
+7
+9</pre></details>
+<p><b>도전</b>　2번부터 10번까지 짝수 번호를 출력하세요.</p><details><summary>풀이 보기</summary>range(2, 11, 2)를 쓰세요. 끝을 10으로 두면 8에서 멈춥니다.</details></article>
+<article id="queue"><h2>5장　발표 순서 관리</h2>리스트의 첫 위치는 0입니다. pop은 해당 위치의 값을 돌려주고 리스트에서 제거합니다.
+<pre><code>queue = [1, 2, 3]
+first = queue.pop(0)
+queue.append(first)
+print(queue)</code></pre>
+<details><summary>실행 결과 확인</summary><pre>[2, 3, 1]</pre></details>
+<p><b>도전</b>　같은 두 줄을 한 번 더 실행하면 누가 맨 앞일까요?</p><details><summary>풀이 보기</summary>2가 뒤로 가서 [3, 1, 2]가 됩니다. 인자 없이 pop()을 쓰면 마지막 값이 빠집니다.</details></article>
+<article id="average"><h2>6장　요일별 평균 구하기</h2>딕셔너리는 키로 값을 찾습니다. 함수는 return으로 계산 결과를 돌려줍니다. 측정 기록이 없으면 0과 구별해 None을 반환합니다.
+<pre><code>def mean(values):
+    if not values:
+        return None
+    return sum(values) / len(values)
+
+times = {&quot;월&quot;: [2, 4, 6], &quot;화&quot;: []}
+for day, values in times.items():
+    print(day, mean(values))</code></pre>
+<details><summary>실행 결과 확인</summary><pre>월 4.0
+화 None</pre></details>
+<p><b>도전</b>　화요일에 한 번 측정한 값이 0이라면 어떻게 기록할까요?</p><details><summary>풀이 보기</summary>빈 리스트를 [0]으로 바꾸세요. 한 번 측정했으므로 평균은 0.0입니다.</details></article>
+<article id="sort"><h2>7장　달리기 기록 정렬</h2>거품 정렬은 이웃한 두 값을 비교하고 왼쪽이 더 크면 교환합니다. 한 바퀴마다 남은 값 중 최댓값이 오른쪽에 자리 잡습니다.
+<pre><code>def bubble_sort(records):
+    a = records.copy()
+    for end in range(len(a) - 1, 0, -1):
+        for j in range(end):
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+    return a
+
+print(bubble_sort([17, 15, 16]))</code></pre>
+<details><summary>실행 결과 확인</summary><pre>[15, 16, 17]</pre></details>
+<p><b>도전</b>　첫 바퀴의 변화를 쓰고 기록이 4개일 때 비교 횟수를 세어 보세요.</p><details><summary>풀이 보기</summary>[15, 17, 16] → [15, 16, 17]입니다. 4개면 3+2+1=6회, n개면 n(n−1)/2회라서 평균 시간 복잡도는 O(n²)입니다. 실무에서는 sorted(records)도 사용해 보세요.</details></article>
+<article id="data"><h2>확장 실습　데이터의 빈칸 찾기</h2>
+<p><a href="ipynb/Lesson_1_Data_Exploration.ipynb" download>타이타닉 분석 노트북 다운로드 ↓</a></p>
+Jupyter 또는 Colab에서 파일을 열고 위에서부터 실행하세요. pandas, NumPy, seaborn과 데이터 다운로드를 위한 인터넷 연결이 필요합니다.
+<pre>import seaborn as sns
+df = sns.load_dataset("titanic")
+print(df["age"].isna().sum())
+print(df["age"].mean())</pre>
+<details><summary>누락된 나이를 0으로 채우면 평균이 어떻게 달라질까요?</summary>mean()은 기본적으로 결측값을 제외합니다. 0으로 채우면 합은 그대로인데 분모가 늘어 평균이 낮아집니다. df["age"].fillna(0).mean()으로 비교하세요.</details>
+</article><a href="quiz01.html">퀴즈로 확인하기 →</a>
+</main>
+<footer>김동균(<a href="mailto:nabilera1@naver.com">nabilera1@naver.com</a>)<br>웹사이트 : <a href="https://teacher.wikidocs.net">teacher.wikidocs.net</a><br>블로그 : <a href="https://blog.naver.com/nabilera1">blog.naver.com/nabilera1</a></footer>
+</body></html>

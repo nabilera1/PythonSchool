@@ -190,7 +190,7 @@
             background-color: #e2e8f0;
             color: #0f172a;
         }
-    </style>
+    button.student{font:inherit;text-align:left;border:0;cursor:pointer} footer{margin:24px auto;line-height:1.8;overflow-wrap:anywhere} .page-nav{flex-wrap:wrap;gap:12px}</style>
 </head>
 <body>
 
@@ -199,9 +199,9 @@
         <p class="guide-text">학생의 말풍선을 순서대로 클릭하며 대화를 진행해 보세요!</p>
 
         <div class="chat-wrap">
-            <div class="bubble student" onclick="revealAnswer('ans1')">
+            <button type="button" aria-expanded="false" class="bubble student" onclick="this.setAttribute('aria-expanded', true); revealAnswer('ans1')">
                 "선생님! 파이썬이 대체 뭔가요? 이걸 배우면 저도 해커나 게임 개발자가 될 수 있나요?"
-            </div>
+            </button>
 
             <div class="bubble teacher" id="ans1">
                 "하하, 좋은 질문이야! 파이썬은 <strong>컴퓨터와 대화하기 위한 아주 쉬운 언어</strong>란다.
@@ -209,9 +209,9 @@
                 이걸 배우면 게임은 물론이고, 웹사이트도 만들고, 요즘 유행하는 인공지능도 다룰 수 있는 기초 체력이 생겨!"
             </div>
 
-            <div class="bubble student" onclick="revealAnswer('ans2')">
+            <button type="button" aria-expanded="false" class="bubble student" onclick="this.setAttribute('aria-expanded', true); revealAnswer('ans2')">
                 "오, 재밌겠네요! 그럼 이번 학기 동안 구체적으로 어떤 것들을 배우나요? 일주일에 3시간씩이나 들었는데, 다 끝나면 전 뭘 할 수 있게 되죠?"
-            </div>
+            </button>
 
             <div class="bubble teacher" id="ans2">
                 "우리 수업의 최종 목표는 단순한 '코딩 시험'이 아니야. 너희 스스로 일상의 불편함을 해결하는 <strong><span class="highlight">나만의 프로그램</span></strong>을 만들고, <strong><span class="highlight">데이터와 인공지능</span></strong>을 활용해 사회 문제를 분석하는 멋진 프로젝트를 완성하게 될 거란다. 자, 15주 동안의 탐험 지도를 보여줄게!"
@@ -235,9 +235,9 @@
                 </div>
             </div>
 
-            <div class="bubble student" onclick="revealAnswer('ans3')">
+            <button type="button" aria-expanded="false" class="bubble student" onclick="this.setAttribute('aria-expanded', true); revealAnswer('ans3')">
                 "우와... 데이터 분석에 인공지능까지요? 3단원에서 프로그램을 직접 만들고 4단원에서 인공지능까지 배운다니 기대돼요! 근데 코딩은 처음이라 너무 어려울 것 같아요. ㅠㅠ"
-            </div>
+            </button>
 
             <div class="bubble teacher" id="ans3">
                 "전혀 걱정하지 마! 선생님이 컴퓨터가 데이터를 어떻게 기억하는지 아주 기초적인 것부터 차근차근, 친구와 대화하듯이 알려줄 거야. 오류가 나면 같이 고치면 되고!
@@ -259,5 +259,5 @@
             }
         }
     </script>
-</body>
+<footer>김동균(<a href="mailto:nabilera1@naver.com">nabilera1@naver.com</a>)<br>웹사이트 : <a href="https://teacher.wikidocs.net">teacher.wikidocs.net</a><br>블로그 : <a href="https://blog.naver.com/nabilera1">blog.naver.com/nabilera1</a></footer></body>
 </html>
